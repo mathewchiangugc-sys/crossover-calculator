@@ -238,6 +238,29 @@
     line-height:1.6; flex:1 1 420px; }
   .fineprint .v span{ color:var(--muted); }
 
+  /* ── budget templates ── */
+  .bud{ margin-top:30px; }
+  .bud-tag{ font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--teal); text-transform:uppercase; }
+  .bud h2{ font-family:var(--disp); font-weight:800; font-size:clamp(21px,4.4vw,27px); line-height:1.15; color:var(--teal);
+    margin-top:7px; text-wrap:balance; }
+  .bud-lede{ font-size:14.5px; line-height:1.55; margin-top:8px; max-width:62ch; text-wrap:pretty; }
+  .bud-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+  .bud-card{ min-width:0; display:flex; flex-direction:column; border:1.4px solid var(--ink); border-radius:8px;
+    background:var(--panel); padding:16px; }
+  .bud-card img{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line); border-radius:6px; }
+  .bud-price{ font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:0.06em; color:var(--orange); margin-top:14px; }
+  .bud h3{ font-family:var(--disp); font-weight:700; font-size:18px; line-height:1.2; margin-top:4px; }
+  .bud-fmt{ font-size:13px; color:var(--muted); margin-top:4px; }
+  .bud-card p.bud-body{ font-size:14.5px; line-height:1.55; margin:10px 0 16px; }
+  .bud-btn{ margin-top:auto; display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 14px;
+    border:1.5px solid var(--teal); border-radius:8px; font-family:var(--mono); font-weight:700; font-size:13px;
+    letter-spacing:0.02em; text-align:center; color:var(--teal); text-decoration:none; transition:background .15s,color .15s; }
+  .bud-btn.main{ background:var(--teal); color:var(--cream); }
+  .bud-btn:hover{ background:var(--teal-d); color:var(--cream); }
+  .bud a.bud-btn:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:8px; }
+  .bud-after{ font-size:12.5px; color:var(--muted); margin-top:9px; }
+  @media (max-width:680px){ .bud-grid{ grid-template-columns:1fr; } }
+
   /* ── footer ───────────────────────────────────────────── */
   footer{ margin-top:22px; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
     background:var(--teal); color:var(--cream); padding:20px clamp(16px,4vw,38px); }
@@ -298,7 +321,7 @@
     @page{ size:letter; margin:0.45in; }
     body{ background:var(--cream); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .wrap{ padding:0; max-width:100%; }
-    .noprint, input[type=range], .chips, .actions, .howto, .swipehint, .chartread{ display:none !important; }
+    .noprint, .bud, input[type=range], .chips, .actions, .howto, .swipehint, .chartread{ display:none !important; }
     .tablewrap::after{ display:none; }
     .sectag{ margin:14px 0 7px; }
     .ctrl,.lane{ padding-bottom:10px; }
@@ -501,6 +524,32 @@
     </div>
   </div>
 
+
+  <section class="bud" id="budgets">
+    <div class="bud-tag">Budget templates</div>
+    <h2>Your crossover starts with what you spend.</h2>
+    <p class="bud-lede">Never budgeted before? The free one is plenty. Pro uses what you really spend to update the age you could stop saving for retirement, every month you log. That’s your Coast age, which comes before your crossover.</p>
+    <div class="bud-grid">
+      <div class="bud-card">
+        <img src="images/free-budget-template.webp" width="1220" height="686" loading="lazy" alt="The free budget template with sample numbers: income, expenses, savings rate, and budget against actual spending by category">
+        <div class="bud-price">FREE</div>
+        <h3>The free budget template</h3>
+        <div class="bud-fmt">Excel file · works in Google Sheets too</div>
+        <p class="bud-body">Set one number per category, log your spending once a week, and see where the month went. Type in five more numbers and it gives you the age you could stop saving for retirement.</p>
+        <a class="bud-btn" href="https://mathewchiang.gumroad.com/l/freebudgettemplate?utm_source=crossover_calc&amp;utm_medium=referral&amp;utm_content=budget_free" target="_blank" rel="noopener">Get the free template ↗</a>
+        <div class="bud-after">Free on Gumroad. I may email you updates.</div>
+      </div>
+      <div class="bud-card">
+        <img src="images/sunday-budget-pro.webp" width="1280" height="720" loading="lazy" alt="The Sunday Budget Pro with sample numbers: budget, actual spending and what’s left in each category. Plan 12 months, split bills and let leftovers roll over.">
+        <div class="bud-price">US$11 ONE-TIME</div>
+        <h3>The Sunday Budget Pro</h3>
+        <div class="bud-fmt">Google Sheets and Excel · US and Canada</div>
+        <p class="bud-body">A budget for all 12 months. It works out the age you could stop saving for retirement from what you log, tells you each month if it moved, and shows what you can spend guilt-free.</p>
+        <a class="bud-btn main" href="https://doesmatmakecents.com/sunday-budget-pro?utm_source=crossover_calc&amp;utm_medium=referral&amp;utm_content=budget_pro" target="_blank" rel="noopener">See the Sunday Budget Pro ↗</a>
+        <div class="bud-after">No subscription.</div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
@@ -509,7 +558,7 @@
     <div class="foot-cta">
       <a class="go" href="https://mathewchiang.gumroad.com/l/costFIfree?layout=profile" target="_blank" rel="noopener">→ THE FREE COAST FIRE CALCULATOR ↗</a>
       <div class="sub">Coast comes first, and the crossover is where it leads. — Mat</div>
-      <a class="go2" href="https://buy.stripe.com/8x29AN7Gd6tXd6g3xJ3oA00" target="_blank" rel="noopener">Ready for the full build? → The Coast FIRE Dashboard ↗</a>
+      <a class="go2" href="https://buy.stripe.com/14A8wJ5y56tX8Q0fgr3oA02" target="_blank" rel="noopener">Ready for the full build? → The Coast FIRE Dashboard ↗</a>
     </div>
   </div>
 </footer>
